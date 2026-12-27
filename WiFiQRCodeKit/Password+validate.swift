@@ -8,7 +8,7 @@ public extension Password {
     }
 
 
-    enum FailureReason: Error {
+    enum FailureReason: Error, Sendable {
         case empty
     }
 }

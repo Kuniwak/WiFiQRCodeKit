@@ -2,6 +2,7 @@ import UIKit
 
 
 
+@MainActor
 public protocol URLOpener {
     func open(url: URL)
 }
@@ -20,11 +21,6 @@ public class ApplicationURLOpener: URLOpener {
     public func open(url: URL) {
         guard let application = self.application else { return }
 
-        if #available(iOS 10.0, *) {
-            application.open(url)
-        }
-        else {
-            application.openURL(url)
-        }
+        application.open(url)
     }
 }

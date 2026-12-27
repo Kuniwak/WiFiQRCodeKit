@@ -1,4 +1,4 @@
-public struct WiFiQRCode: Equatable {
+public struct WiFiQRCode: Equatable, Sendable {
     public let ssid: SSID
     public let encryptionType: WiFiQRCode.EncryptionType
     public let isHidden: Bool

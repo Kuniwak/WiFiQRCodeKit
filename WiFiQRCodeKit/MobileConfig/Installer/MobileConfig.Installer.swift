@@ -7,6 +7,7 @@ public extension MobileConfig {
     typealias DistributionServerState = MobileConfigDistributionServerState
 
 
+    @MainActor
     class Installer {
         fileprivate let distributionServer: DistributionServer
         fileprivate let urlOpener: URLOpener
@@ -57,13 +58,13 @@ public extension MobileConfig {
         }
 
 
-        public enum InstallationResult: Equatable {
+        public enum InstallationResult: Equatable, Sendable {
             case confirming
             case failed(because: InstallationFailure)
         }
 
 
-        public enum InstallationFailure: Equatable {
+        public enum InstallationFailure: Equatable, Sendable {
             case distributionServerProblem(MobileConfigDistributionServerState.FailureReason)
             case serializationProblem(PlistDocument.SerializationFailureReason)
         }
@@ -80,7 +81,7 @@ public protocol MobileConfigDistributionServer {
 
 
 
-public enum MobileConfigDistributionServerState: Equatable {
+public enum MobileConfigDistributionServerState: Equatable, Sendable {
     case successfullyStarted
     case failed(because: FailureReason)
 

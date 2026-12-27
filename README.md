@@ -1,6 +1,6 @@
 WiFiQRCodeKit
 =============
-![Swift Compatible](https://img.shields.io/badge/Swift%20version-5-brightgreen.svg)
+![Swift Compatible](https://img.shields.io/badge/Swift%20version-6-brightgreen.svg)
 ![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-green.svg)
 [![Build Status](https://app.bitrise.io/app/10d15cda3905395a/status.svg?token=RoO7CaqzdZ8oYZnJ3rBV-g&branch=master)](https://app.bitrise.io/app/10d15cda3905395a)
 
@@ -8,7 +8,7 @@ WiFiQRCodeKit
 But some reasonable situations that is keeping iOS version lower than iOS 11 can exist.
 
 WiFiQRCodeKit provides the Wi-Fi configuration feature via QR code for the situations.
-It can work with iOS 12.0+.
+It can work with iOS 15.0+.
 
 
 
@@ -29,7 +29,7 @@ Or in Xcode, select **File > Add Package Dependencies...** and enter the reposit
 Requirements
 ------------
 
-- iOS 12.0+
+- iOS 15.0+
 
 And WiFiQRCodeKit requires 2 other libraries:
 

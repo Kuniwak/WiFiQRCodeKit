@@ -8,7 +8,7 @@ extension SSID {
     }
 
 
-    public enum FailureReason: Error, Equatable {
+    public enum FailureReason: Error, Equatable, Sendable {
         case greaterThan32Bytes
     }
 }
