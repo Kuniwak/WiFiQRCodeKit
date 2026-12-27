@@ -19,7 +19,7 @@ Install
 Add the package to the `dependencies` in your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Kuniwak/WiFiQRCodeKit.git", from: "2.1.0"),
+.package(url: "https://github.com/Kuniwak/WiFiQRCodeKit.git", from: "3.0.0"),
 ```
 
 Or in Xcode, select **File > Add Package Dependencies...** and enter the repository URL.
