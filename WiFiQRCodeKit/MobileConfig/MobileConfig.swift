@@ -2,7 +2,7 @@ import Foundation
 
 
 
-public struct MobileConfig: Equatable {
+public struct MobileConfig: Equatable, Sendable {
     // XXX: For compatible.
     typealias WiFi = WiFiMobileConfig
 
@@ -170,7 +170,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public enum TopLevelKey {
+    public enum TopLevelKey: Sendable {
         public static let content = "PayloadContent"
         public static let description = "PayloadDescription"
         public static let displayName = "PayloadDisplayName"
@@ -188,7 +188,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public enum CommonKey {
+    public enum CommonKey: Sendable {
         public static let type = "PayloadType"
         public static let version = "PayloadVersion"
         public static let identifier = "PayloadIdentifier"
@@ -199,7 +199,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public enum PayloadContent: Equatable {
+    public enum PayloadContent: Equatable, Sendable {
         case wiFi(WiFiMobileConfig)
 
 
@@ -220,7 +220,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public struct DisplayName: Equatable {
+    public struct DisplayName: Equatable, Sendable {
         private let text: String
 
 
@@ -239,7 +239,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public struct PayloadIdentifier: Equatable {
+    public struct PayloadIdentifier: Equatable, Sendable {
         private let text: String
 
 
@@ -259,7 +259,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public struct PayloadType: Equatable {
+    public struct PayloadType: Equatable, Sendable {
         internal let text: String
 
 
@@ -278,7 +278,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public struct OrganizationName: Equatable {
+    public struct OrganizationName: Equatable, Sendable {
         private let text: String
 
 
@@ -293,7 +293,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public struct PayloadVersion: Equatable {
+    public struct PayloadVersion: Equatable, Sendable {
         private let number: Int
 
 
@@ -308,7 +308,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public enum PayloadScope: Equatable {
+    public enum PayloadScope: Equatable, Sendable {
         case system
         case user
 
@@ -324,7 +324,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public struct ConsentText: Equatable {
+    public struct ConsentText: Equatable, Sendable {
         private let localized: [IETFBCP47Identifier: String]
 
 
@@ -342,7 +342,7 @@ public struct MobileConfig: Equatable {
         }
 
 
-        public struct IETFBCP47Identifier: Hashable {
+        public struct IETFBCP47Identifier: Hashable, Sendable {
             internal let text: String
 
 
@@ -358,7 +358,7 @@ public struct MobileConfig: Equatable {
     }
 
 
-    public enum AutoRemovingConfiguration: Equatable {
+    public enum AutoRemovingConfiguration: Equatable, Sendable {
         case willRemoveAt(Date)
         case willRemoveUntil(Duration)
     }

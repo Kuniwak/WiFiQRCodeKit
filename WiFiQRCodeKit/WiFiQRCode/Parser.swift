@@ -120,6 +120,9 @@ public enum ParsingResult<C, E> {
 }
 
 
+extension ParsingResult: Sendable where C: Sendable, E: Sendable {}
+
+
 extension ParsingResult: Equatable where C: Equatable, E: Equatable {
     public static func ==(lhs: ParsingResult<C, E>, rhs: ParsingResult<C, E>) -> Bool {
         switch (lhs, rhs) {
@@ -134,7 +137,7 @@ extension ParsingResult: Equatable where C: Equatable, E: Equatable {
 }
 
 
-public enum ParsingFailureReason {
+public enum ParsingFailureReason: Sendable {
     case syntaxError
     case ambiguousError
     case semanticProblem(SemanticProblem)
@@ -155,7 +158,7 @@ extension ParsingFailureReason: Equatable {
 }
 
 
-public enum SemanticProblem {
+public enum SemanticProblem: Sendable {
     case missingSSID
     case invalidSSID(SSID.FailureReason)
     case missingPassword

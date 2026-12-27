@@ -1,4 +1,4 @@
-public struct MIMEType: Hashable {
+public struct MIMEType: Hashable, Sendable {
     public let text: String
 
 

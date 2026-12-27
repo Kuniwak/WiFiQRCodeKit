@@ -40,13 +40,13 @@ func concat(_ x: Substring, _ y: Substring) -> Substring {
 }
 
 
-typealias Parser<A> = (Substring) -> [(A, Substring)]
+typealias Parser<A> = @Sendable (Substring) -> [(A, Substring)]
 
 
 let success = result(Substring(""))
 
 
-func result<A>(_ value: A) -> Parser<A> {
+func result<A: Sendable>(_ value: A) -> Parser<A> {
     return { (input: Substring) in [(value, input)] }
 }
 
@@ -74,7 +74,7 @@ precedencegroup MonadPrecedenceLeft {
 infix operator >>-: MonadPrecedenceLeft
 
 
-func >>-<A, B>(_ p: @escaping Parser<A>, _ f: @escaping (A) -> Parser<B>) -> Parser<B> {
+func >>-<A: Sendable, B: Sendable>(_ p: @escaping Parser<A>, _ f: @escaping @Sendable (A) -> Parser<B>) -> Parser<B> {
     return { (input) in
         return p(input).flatMap { tuple -> [(B, Substring)] in
             let (v, inputV) = tuple
@@ -85,12 +85,12 @@ func >>-<A, B>(_ p: @escaping Parser<A>, _ f: @escaping (A) -> Parser<B>) -> Par
 }
 
 
-func sequence<A, B>(_ p: @escaping Parser<A>, _ q: @escaping Parser<B>) -> Parser<(A, B)> {
+func sequence<A: Sendable, B: Sendable>(_ p: @escaping Parser<A>, _ q: @escaping Parser<B>) -> Parser<(A, B)> {
     return p >>- { (x) in q >>- { (y) in  result((x, y)) } }
 }
 
 
-func character(when p: @escaping (Character) -> Bool) -> Parser<Character> {
+func character(when p: @escaping @Sendable (Character) -> Bool) -> Parser<Character> {
     return anyCharacter >>- { (x: Character) in
         return p(x) ? result(x) : empty
     }
@@ -117,12 +117,12 @@ func character(otherwise: Set<Character>) -> Parser<Character> {
 }
 
 
-func +<A>(_ p: @escaping Parser<A>, _ q: @escaping Parser<A>) -> Parser<A> {
+func +<A: Sendable>(_ p: @escaping Parser<A>, _ q: @escaping Parser<A>) -> Parser<A> {
     return plus(p, q)
 }
 
 
-func plus<A>(_ p: @escaping Parser<A>, _ q: @escaping Parser<A>) -> Parser<A> {
+func plus<A: Sendable>(_ p: @escaping Parser<A>, _ q: @escaping Parser<A>) -> Parser<A> {
     return { (input) in p(input) + q(input) }
 }
 
@@ -161,7 +161,7 @@ func many(_ p: @escaping Parser<Substring>) -> Parser<Substring> {
 }
 
 
-func many<A>(_ p: @escaping Parser<A>) -> Parser<[A]> {
+func many<A: Sendable>(_ p: @escaping Parser<A>) -> Parser<[A]> {
     return plus(
         p >>- { (first) in many(p) >>- { (rest) in result(cons(first, rest))}},
         result([])
@@ -179,6 +179,6 @@ func oneOrMore(_ p: @escaping Parser<Substring>) -> Parser<Substring> {
 }
 
 
-func oneOrMore<A>(_ p: @escaping Parser<A>) -> Parser<[A]> {
+func oneOrMore<A: Sendable>(_ p: @escaping Parser<A>) -> Parser<[A]> {
     return p >>- { (prefix) in many(p) >>- { (rest) in result(cons(prefix, rest)) } }
 }
