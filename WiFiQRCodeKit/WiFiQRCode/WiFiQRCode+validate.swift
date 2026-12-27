@@ -19,7 +19,7 @@ extension WiFiQRCode {
     }
 
 
-    public enum ValidationError: Error {
+    public enum ValidationError: Error, Sendable {
         case invalidSsid(SSID.FailureReason)
     }
 }

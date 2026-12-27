@@ -2,7 +2,7 @@ import Foundation
 
 
 
-public struct PlistDocument: Equatable {
+public struct PlistDocument: Equatable, Sendable {
     public let root: [String: PlistSerializable]
 
 
@@ -31,7 +31,7 @@ public struct PlistDocument: Equatable {
     }
 
 
-    public enum SerializationResult {
+    public enum SerializationResult: Sendable {
         case success(Data)
         case failed(because: SerializationFailureReason)
 
@@ -47,7 +47,7 @@ public struct PlistDocument: Equatable {
     }
 
 
-    public enum SerializationFailureReason: Equatable {
+    public enum SerializationFailureReason: Equatable, Sendable {
         case unspecified(debugInfo: String)
     }
 }

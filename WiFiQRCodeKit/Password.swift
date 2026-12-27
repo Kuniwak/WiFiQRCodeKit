@@ -1,4 +1,4 @@
-public struct Password: Equatable {
+public struct Password: Equatable, Sendable {
     public let text: String
 
 

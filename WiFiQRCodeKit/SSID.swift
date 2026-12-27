@@ -1,4 +1,4 @@
-public struct SSID: Hashable {
+public struct SSID: Hashable, Sendable {
     public let octetString: String
 
 

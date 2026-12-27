@@ -2,7 +2,7 @@ import Foundation
 
 
 
-public indirect enum PlistSerializable: Equatable {
+public indirect enum PlistSerializable: Equatable, Sendable {
     case bool(Bool)
     case string(String)
     case int(Int)
@@ -112,7 +112,7 @@ public indirect enum PlistSerializable: Equatable {
     }
 
 
-    public enum Result: Equatable {
+    public enum Result: Equatable, Sendable {
         case success(PlistSerializable)
         case failed(because: FailureReason)
 
@@ -128,7 +128,7 @@ public indirect enum PlistSerializable: Equatable {
     }
 
 
-    public enum FailureReason: Equatable {
+    public enum FailureReason: Equatable, Sendable {
         case unsupportedType(debugInfo: String)
     }
 }

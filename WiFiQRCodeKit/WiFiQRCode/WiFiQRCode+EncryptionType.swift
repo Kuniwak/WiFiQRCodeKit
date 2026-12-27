@@ -1,5 +1,5 @@
 public extension WiFiQRCode {
-    enum EncryptionType: Equatable {
+    enum EncryptionType: Equatable, Sendable {
         case none
         case wep(Password)
         case wpa(Password)

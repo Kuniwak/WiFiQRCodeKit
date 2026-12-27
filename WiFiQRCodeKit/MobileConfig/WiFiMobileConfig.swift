@@ -2,7 +2,7 @@ import Foundation
 
 
 
-public struct WiFiMobileConfig: Equatable {
+public struct WiFiMobileConfig: Equatable, Sendable {
     // The payload type. The payload types are described in Payload-Specific Property Keys.
     public var type: MobileConfig.PayloadType {
         return .wiFi
@@ -167,7 +167,7 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public enum ProxyConfiguration: Equatable {
+    public enum ProxyConfiguration: Equatable, Sendable {
         case none
         case manual(Manual)
         case auto(Auto)
@@ -197,7 +197,7 @@ public struct WiFiMobileConfig: Equatable {
         }
 
 
-        public struct Manual: Equatable {
+        public struct Manual: Equatable, Sendable {
             public let server: ServerName
             public let port: Port
             public let authentication: Authentication?
@@ -225,7 +225,7 @@ public struct WiFiMobileConfig: Equatable {
             }
 
 
-            public struct Authentication: Equatable {
+            public struct Authentication: Equatable, Sendable {
                 public let userName: UserName
                 public let password: Password
 
@@ -236,7 +236,7 @@ public struct WiFiMobileConfig: Equatable {
                 }
 
 
-                public struct UserName: Equatable {
+                public struct UserName: Equatable, Sendable {
                     fileprivate let name: String
 
 
@@ -251,7 +251,7 @@ public struct WiFiMobileConfig: Equatable {
                 }
 
 
-                public struct Password: Equatable {
+                public struct Password: Equatable, Sendable {
                     fileprivate let text: String
 
 
@@ -268,7 +268,7 @@ public struct WiFiMobileConfig: Equatable {
         }
 
 
-        public struct Auto: Equatable {
+        public struct Auto: Equatable, Sendable {
             public let pacURL: URL
             public let isPACFallbackAllowed: Bool?
 
@@ -287,7 +287,7 @@ public struct WiFiMobileConfig: Equatable {
         }
 
 
-        public enum ProxySpecificKey {
+        public enum ProxySpecificKey: Sendable {
             public static let proxyServer = "ProxyServer"
             public static let proxyServerPort = "ProxyServerPort"
             public static let proxyUsername = "ProxyUsername"
@@ -298,7 +298,7 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public enum EncryptionType: Equatable {
+    public enum EncryptionType: Equatable, Sendable {
         case none
         case wep(Password)
         case wpa(Password)
@@ -337,14 +337,14 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public enum HotspotType: Equatable {
+    public enum HotspotType: Equatable, Sendable {
         case legacy
         // NOT IMPLEMENTED: case passpoint(Passpoint)
         // Because it require to implement EAP (it is huge class, so it is not implemented yet).
     }
 
 
-    public struct QoSMarkingPolicy: Equatable {
+    public struct QoSMarkingPolicy: Equatable, Sendable {
         public let whitelistedAppIdentifiers: [BundleIdentifier]?
         public let isAppleAudioVideoCallsAllowed: Bool?
         public let isEnabled: Bool?
@@ -383,7 +383,7 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public struct ServerName: Hashable {
+    public struct ServerName: Hashable, Sendable {
         fileprivate let name: String
 
 
@@ -398,7 +398,7 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public struct Port: Hashable {
+    public struct Port: Hashable, Sendable {
         fileprivate let number: Int
 
 
@@ -413,7 +413,7 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public struct BundleIdentifier: Hashable {
+    public struct BundleIdentifier: Hashable, Sendable {
         fileprivate let text: String
 
 
@@ -428,7 +428,7 @@ public struct WiFiMobileConfig: Equatable {
     }
 
 
-    public enum WiFiSpecificKey {
+    public enum WiFiSpecificKey: Sendable {
         public static let ssid = "SSID_STR"
         public static let hiddenNetwork = "HIDDEN_NETWORK"
         public static let autoJoin = "AutoJoin"
