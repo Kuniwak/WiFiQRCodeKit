@@ -1,40 +1,35 @@
 WiFiQRCodeKit
 =============
 ![Swift Compatible](https://img.shields.io/badge/Swift%20version-5-brightgreen.svg)
-[![CocoaPods Status](https://img.shields.io/cocoapods/v/WiFiQRCodeKit.svg)](https://cocoapods.org/pods/WiFiQRCodeKit)
-![Carhthage Compatible](https://img.shields.io/badge/Carthage-compatible-green.svg)
+![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-green.svg)
 [![Build Status](https://app.bitrise.io/app/10d15cda3905395a/status.svg?token=RoO7CaqzdZ8oYZnJ3rBV-g&branch=master)](https://app.bitrise.io/app/10d15cda3905395a)
 
 [In iOS 11, we can easily configure Wi-Fi networks by reading QR code for Wi-Fi](https://developer.apple.com/videos/play/fall2017/206/).
 But some reasonable situations that is keeping iOS version lower than iOS 11 can exist.
 
 WiFiQRCodeKit provides the Wi-Fi configuration feature via QR code for the situations.
-It can work with iOS 8.0+.
+It can work with iOS 12.0+.
 
 
 
 Install
 -------
-### Carthage
+### Swift Package Manager
 
+Add the package to the `dependencies` in your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/Kuniwak/WiFiQRCodeKit.git", from: "2.1.0"),
 ```
-github "Kuniwak/WiFiQRCodeKit" >= 1.0
-```
 
-
-
-### CocoaPods
-
-```ruby
-pod 'WiFiQRCodeKit', '~> 1.0'
-```
+Or in Xcode, select **File > Add Package Dependencies...** and enter the repository URL.
 
 
 
 Requirements
 ------------
 
-- iOS 8.0+
+- iOS 12.0+
 
 And WiFiQRCodeKit requires 2 other libraries:
 
